@@ -3,6 +3,7 @@
 #include <SDL3/SDL_main.h>
 
 #include <array>
+#include <atomic>
 #include <filesystem>
 #include <span>
 #include <string>
@@ -53,7 +54,7 @@ Uint32 g_swapchain_width = 0;
 Uint32 g_swapchain_height = 0;
 bool g_imgui_init = false;
 std::string g_model_path;
-bool g_model_load_requested = false;
+std::atomic_bool g_model_load_requested = false;
 float g_camera_z = 3.0f;
 
 static const SDL_DialogFileFilter import_mesh_file_dialog_filters[] = {
